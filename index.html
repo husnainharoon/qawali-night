@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Qawali Night — Sir Syed Group</title>
-<meta name="description" content="Qawali Night by Sir Syed Group of Schools and Colleges. An evening of soulful Sufi music on 21-22 December 2026. Tickets Rs. 1000 (students) and Rs. 1500 (outsiders).">
+<meta name="description" content="Qawali Night by Sir Syed Group of Schools and Colleges. An evening of soulful Sufi music on 21-22 December 2026. 4 PM to 7 PM. Tickets Rs. 1000 for everyone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
@@ -174,11 +174,39 @@ section{position:relative;z-index:1}
 .footer p{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:rgba(201,168,76,.35)}
 .rev{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .rev.vis{opacity:1;transform:none}
+/* user-friendly tweaks */
+section{scroll-margin-top:70px}
+.sh .kicker,.ic-lbl,.tier,.cd-lbl,.nav-links a{font-size:11px}
+.info-chip,.tfeats li{font-size:14px}
+.footer p{font-size:11px;color:rgba(201,168,76,.6)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+.steps-sec{background:var(--navy-mid);padding:0 0 88px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{display:flex;gap:16px;align-items:flex-start;background:rgba(13,25,55,.7);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:22px}
+.step p{font-size:15px;color:var(--cream-dim);line-height:1.6}
+.step strong{color:var(--gold-lt)}
+.sn{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold-dk),var(--gold));color:var(--navy);font-family:'Cinzel',serif;font-weight:700}
+.mbar{display:none}
+@media(max-width:768px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:150;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(4,9,26,.96);border-top:1px solid rgba(201,168,76,.25);backdrop-filter:blur(10px)}
+  .mbar a{flex:1;text-align:center;padding:13px 8px;border-radius:6px;font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:1px;text-decoration:none;text-transform:uppercase}
+  .mbar .mb1{background:linear-gradient(135deg,var(--gold-dk),var(--gold));color:var(--navy)}
+  .mbar .mb2{border:1px solid rgba(201,168,76,.5);color:var(--gold-lt)}
+  #audio-btn{bottom:84px;right:16px}
+  body{padding-bottom:72px}
+  .nav-cta{display:none}
+  .hero-cta{padding:16px 36px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rev,.ic,.tcard{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
-<button id="audio-btn" title="Toggle ambient music">🎵</button>
+<button id="audio-btn" title="Play or pause background music" aria-label="Play or pause background music">🎵</button>
 <nav id="nav">
   <div class="nav-brand">
     <div class="nav-logo-txt">🌙 Qawali Night<span class="nav-logo-sub">Sir Syed Group</span></div>
@@ -255,7 +283,7 @@ section{position:relative;z-index:1}
     <div class="hero-info-row">
       <div class="info-chip">👧 Girls: <strong>21 Dec</strong></div>
       <div class="info-chip">👦 Boys: <strong>22 Dec</strong></div>
-      <div class="info-chip">🕕 Starts <strong>6:00 PM</strong></div>
+      <div class="info-chip">🕓 <strong>4 PM – 7 PM</strong></div>
       <div class="info-chip">📍 <strong>At School</strong></div>
     </div>
     <div class="hero-actions">
@@ -291,7 +319,7 @@ section{position:relative;z-index:1}
       <div class="ic"><span class="ic-icon">👧</span><div class="ic-lbl">Girls' Night</div><div class="ic-val"><span class="hl">21 December 2026</span><span class="sub">Sunday Evening</span></div></div>
       <div class="ic" style="transition-delay:.1s"><span class="ic-icon">👦</span><div class="ic-lbl">Boys' Night</div><div class="ic-val"><span class="hl">22 December 2026</span><span class="sub">Monday Evening</span></div></div>
       <div class="ic" style="transition-delay:.2s"><span class="ic-icon">📍</span><div class="ic-lbl">Venue</div><div class="ic-val"><span class="hl">At School</span><span class="sub">Sir Syed Campus</span></div></div>
-      <div class="ic" style="transition-delay:.3s"><span class="ic-icon">🕕</span><div class="ic-lbl">Start Time</div><div class="ic-val"><span class="hl">6:00 PM</span><span class="sub">Doors open at 5:30 PM</span></div></div>
+      <div class="ic" style="transition-delay:.3s"><span class="ic-icon">🕓</span><div class="ic-lbl">Timing</div><div class="ic-val"><span class="hl">4:00 PM – 7:00 PM</span><span class="sub">Three hours of live Qawwali</span></div></div>
     </div>
   </div>
 </section>
@@ -387,7 +415,7 @@ section{position:relative;z-index:1}
   <div class="wrap">
     <div class="sh rev">
       <span class="kicker">Time is running out</span>
-      <h2 class="stitle" style="font-size:clamp(18px,3.5vw,28px)">Girls' Night — 21 December</h2>
+      <h2 class="stitle" id="cd-title" style="font-size:clamp(18px,3.5vw,28px)">Girls' Night — 21 December</h2>
     </div>
     <div class="rev" style="transition-delay:.15s">
       <div class="cd-box">
@@ -400,7 +428,7 @@ section{position:relative;z-index:1}
           <div class="cd-sep">:</div>
           <div class="cd-unit"><span class="cd-num" id="cd-s">--</span><div class="cd-lbl">Secs</div></div>
         </div>
-        <p class="cd-note">Boys' Night follows on 22 December at 6:00 PM</p>
+        <p class="cd-note">Both nights run from 4:00 PM to 7:00 PM</p>
       </div>
     </div>
   </div>
@@ -477,7 +505,7 @@ section{position:relative;z-index:1}
         <div class="tinner">
           <div class="tier">🏫 Sir Syed Students</div>
           <div class="tprice"><span class="tcurr">Rs.</span>1,000</div>
-          <div class="tdesc">Exclusive rate for our students &amp; alumni</div>
+          <div class="tdesc">For Sir Syed students &amp; alumni</div>
           <ul class="tfeats">
             <li>Valid Sir Syed student ID required</li>
             <li>One seat per ticket</li>
@@ -490,17 +518,32 @@ section{position:relative;z-index:1}
         <div class="trib">Open to All</div>
         <div class="tinner">
           <div class="tier">🌟 General / Outsiders</div>
-          <div class="tprice"><span class="tcurr">Rs.</span>1,500</div>
-          <div class="tdesc">Open invitation for all music lovers</div>
+          <div class="tprice"><span class="tcurr">Rs.</span>1,000</div>
+          <div class="tdesc">Same price for everyone, all music lovers welcome</div>
           <ul class="tfeats">
             <li>No school affiliation needed</li>
             <li>One seat per ticket</li>
             <li>Live Qawwali performance</li>
           </ul>
-          <a class="tbtn" href="https://wa.me/923334605645?text=Assalamualaikum%2C%20I%20want%20to%20book%20a%20general%20ticket%20for%20Qawali%20Night%20(Rs.1500)">📱 Book via WhatsApp</a>
+          <a class="tbtn" href="https://wa.me/923334605645?text=Assalamualaikum%2C%20I%20want%20to%20book%20a%20general%20ticket%20for%20Qawali%20Night%20(Rs.1000)">📱 Book via WhatsApp</a>
           <div class="tlim">⚠ Limited seats — filling fast!</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BOOK -->
+<section class="steps-sec" id="how">
+  <div class="wrap">
+    <div class="sh rev">
+      <span class="kicker">How to Book</span>
+      <h2 class="stitle" style="font-size:clamp(20px,4vw,30px)">Three Easy Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step rev"><span class="sn">1</span><p><strong>Pick your ticket</strong><br>Rs 1,000 for everyone. Sir Syed students, please bring your ID.</p></div>
+      <div class="step rev"><span class="sn">2</span><p><strong>Tap "Book via WhatsApp"</strong><br>A ready-made message opens. Just press send.</p></div>
+      <div class="step rev"><span class="sn">3</span><p><strong>Get your confirmation</strong><br>We'll reply on WhatsApp to confirm your seat.</p></div>
     </div>
   </div>
 </section>
@@ -528,6 +571,8 @@ section{position:relative;z-index:1}
     <p style="margin-top:6px;font-size:8px;opacity:.5;letter-spacing:2px">An Evening of Soulful Music · All Rights Reserved</p>
   </footer>
 </section>
+
+<div class="mbar"><a class="mb1" href="#tickets">🎟 Tickets · Rs 1,000</a><a class="mb2" href="https://wa.me/923334605645">💬 WhatsApp</a></div>
 
 <script>
 // ═══ AMBIENT AUDIO (Web Audio API — Qawwali atmosphere) ═══
@@ -706,10 +751,11 @@ document.querySelectorAll('.rev,.ic,.tcard').forEach(el=>io.observe(el));
 
 // ═══ COUNTDOWN ═══
 (()=>{
-  const t=new Date('2026-12-21T18:00:00+05:00');
+  const nights=[{t:new Date('2026-12-21T16:00:00+05:00'),label:"Girls' Night — 21 December"},{t:new Date('2026-12-22T16:00:00+05:00'),label:"Boys' Night — 22 December"}];
+  const ttl=document.getElementById('cd-title');
   const p=n=>String(n).padStart(2,'0');
   const tick=()=>{
-    const d=t-new Date();
+    const now=new Date();const nx=nights.find(n=>n.t>now)||nights[1];if(ttl)ttl.textContent=nx.label;const d=nx.t-now;
     if(d<=0){['d','h','m','s'].forEach(id=>document.getElementById('cd-'+id).textContent='00');return}
     document.getElementById('cd-d').textContent=p(Math.floor(d/86400000));
     document.getElementById('cd-h').textContent=p(Math.floor(d%86400000/3600000));
